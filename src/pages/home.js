@@ -21,8 +21,10 @@ export async function render() {
     + '<label><span>時段</span><select name="slot"><option value="">不限</option>' + Object.entries(SLOTS).map(([k, s]) => '<option value="' + k + '">' + s.label + '</option>').join('') + '</select></label>'
     + '<button class="btn primary lg" type="submit">' + icon('search') + '找陪診師</button></form>'
     + '<div class="hero-hosp"><small>服務醫院</small><div>' + HOSPITALS.slice(0, 6).map(h => '<span>' + h + '</span>').join('') + '</div></div>'
-    + '</div><div class="hero-side"><div class="orb-wrap" aria-hidden="true"><div class="orb"></div><i class="glass g1"></i><i class="glass g2"></i><i class="glass g3"></i><i class="glass g4"></i>'
-    + '<div class="orb-card"><b>看診紀錄</b><small class="mut">每次陪診後當天送達</small><dl><dt>醫師判斷</dt><dd>醫師對這次看診的說明</dd><dt>用藥調整</dt><dd>哪些藥要加、減或改時間</dd><dt>下次回診</dt><dd>日期、時段與回診前準備</dd></dl></div></div>'
+    + '</div><div class="hero-side"><div class="stack" aria-hidden="true">'
+    + '<div class="gcard g-book"><small class="mut">預約確認</small><b>北醫附醫・心臟內科</b><span>週四 上午診 09:00・3 小時陪診</span><em class="chip jade">陪診師已確認</em></div>'
+    + '<div class="gcard g-rec"><b>看診紀錄</b><small class="mut">每次陪診後當天送達</small><dl><dt>醫師判斷</dt><dd>醫師對這次看診的說明</dd><dt>用藥調整</dt><dd>哪些藥要加、減或改時間</dd><dt>下次回診</dt><dd>日期、時段與回診前準備</dd></dl></div>'
+    + '<div class="gcard g-note"><small class="mut">陪診師</small><b>提前 15 分鐘到醫院大廳</b></div></div>'
     + '</div></div></section>'
 
     + '<section class="trustbar"><div class="wrap trust4">'
