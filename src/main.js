@@ -77,7 +77,7 @@ function footer() {
     + '</div><div class="wrap legal">© ' + new Date().getFullYear() + ' CareBridge。陪診師只轉述醫師說明、協助記錄，不提供醫療判斷；如有緊急狀況請撥打 119。</div></footer>';
 }
 
-const setupBanner = () => configured ? '' : '<div class="setup-banner wrap">網站尚未連上資料庫（缺少 Supabase 設定），註冊與預約功能暫時無法使用。</div>';
+const setupBanner = () => configured ? '' : '<div class="setup-banner">網站尚未連上資料庫（缺少 Supabase 設定），註冊與預約功能暫時無法使用。</div>';
 
 let lastPath = null, renderSeq = 0;
 export async function render() {

@@ -11,8 +11,8 @@ export async function render() {
   const minRate = comps.length ? Math.min(...comps.map(c => c.rate)) : RATE_MIN;
   return ''
     + '<section class="hero"><div class="wrap hero-grid"><div>'
-    + '<p class="eyebrow">醫學生陪診媒合平台</p>'
-    + '<h1>爸媽看病，<br><em>有醫學生陪著。</em></h1>'
+    + '<p class="eyebrow">CAREBRIDGE・醫學生陪診平台</p>'
+    + '<h1>爸媽看病，<em>有醫學生陪著。</em></h1>'
     + '<p class="lead">由醫學、護理、藥學系學生陪長輩看診：掛號、候診、進診間、記醫囑、領藥。看完診當天，你會收到一份看得懂的看診紀錄。</p>'
     + '<form class="searchbar" data-submit="homeSearch">'
     + '<label><span>醫院</span><select name="hosp"><option value="">全部醫院</option>' + HOSPITALS.map(h => '<option>' + h + '</option>').join('') + '</select></label>'
@@ -20,8 +20,9 @@ export async function render() {
     + '<label><span>看診日期</span><input type="date" name="date" min="' + today() + '"></label>'
     + '<label><span>時段</span><select name="slot"><option value="">不限</option>' + Object.entries(SLOTS).map(([k, s]) => '<option value="' + k + '">' + s.label + '</option>').join('') + '</select></label>'
     + '<button class="btn primary lg" type="submit">' + icon('search') + '找陪診師</button></form>'
-    + '</div><div class="hero-side">'
-    + '<div class="record-peek"><b>看診紀錄範例</b><small>每次陪診後，陪診師會填寫這六項</small><dl><dt>醫師判斷</dt><dd>醫師對這次看診的主要說明</dd><dt>用藥調整</dt><dd>哪些藥要加、減或改時間</dd><dt>下次回診</dt><dd>日期、時段與回診前準備</dd></dl></div>'
+    + '<div class="hero-hosp"><small>服務醫院</small><div>' + HOSPITALS.slice(0, 6).map(h => '<span>' + h + '</span>').join('') + '</div></div>'
+    + '</div><div class="hero-side"><div class="orb-wrap" aria-hidden="true"><div class="orb"></div><i class="glass g1"></i><i class="glass g2"></i><i class="glass g3"></i><i class="glass g4"></i>'
+    + '<div class="orb-card"><b>看診紀錄</b><small class="mut">每次陪診後當天送達</small><dl><dt>醫師判斷</dt><dd>醫師對這次看診的說明</dd><dt>用藥調整</dt><dd>哪些藥要加、減或改時間</dd><dt>下次回診</dt><dd>日期、時段與回診前準備</dd></dl></div></div>'
     + '</div></div></section>'
 
     + '<section class="trustbar"><div class="wrap trust4">'
