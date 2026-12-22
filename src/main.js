@@ -63,9 +63,15 @@ function header(path) {
     ? '<a class="me" href="#/dashboard/overview" title="會員中心">' + avatar({ display_name: name, hue: me.companion?.hue ?? 150 }, 'sm') + '<span class="me-name">' + esc(name) + '</span></a>'
       + (isAdmin() ? '<a class="btn ghost sm" href="#/admin">管理後台</a>' : '')
     : '<a class="btn ghost sm" href="#/login">登入</a><a class="btn primary sm" href="#/signup">免費註冊</a>';
+  const links = '<a href="#/companions"' + on('companions') + '>找陪診師</a><a href="#/#services">服務方案</a><a href="#/#how">如何運作</a><a href="#/become"' + on('become') + '>成為陪診師</a>';
+  const mobileUser = me.user
+    ? '<a href="#/dashboard/overview">會員中心</a>' + (isAdmin() ? '<a href="#/admin">管理後台</a>' : '') + '<button class="linkbtn" data-act="logout">登出</button>'
+    : '<a class="btn ghost block" href="#/login">登入</a><a class="btn primary block" href="#/signup">免費註冊</a>';
   return '<header class="topbar"><div class="wrap"><a class="brand" href="#/">Care<span>Bridge</span></a>'
-    + '<nav class="mainnav"><a href="#/companions"' + on('companions') + '>找陪診師</a><a href="#/#services">服務方案</a><a href="#/#how">如何運作</a><a href="#/become"' + on('become') + '>成為陪診師</a></nav>'
-    + '<div class="userbox">' + user + '</div></div></header>';
+    + '<nav class="mainnav">' + links + '</nav>'
+    + '<div class="userbox">' + user + '</div>'
+    + '<button class="menubtn" data-act="menu" aria-label="選單" aria-expanded="false"><i></i><i></i><i></i></button></div>'
+    + '<nav class="mobilenav">' + links + '<div class="mobileuser">' + mobileUser + '</div></nav></header>';
 }
 
 function footer() {
@@ -82,6 +88,7 @@ const setupBanner = () => configured ? '' : '<div class="setup-banner">網站尚
 let lastPath = null, renderSeq = 0;
 export async function render() {
   const seq = ++renderSeq;
+  document.body.classList.remove('menu-open');
   const { path, query } = parseHash();
   let page = home, params = [], variant, needLogin = false;
   for (const [re, mod, v, login] of ROUTES) {
@@ -116,6 +123,11 @@ export async function render() {
 const ACTIONS = {
   ...home.actions, ...list.actions, ...profile.actions, ...book.actions, ...dashboard.actions,
   ...become.actions, ...auth.actions, ...admin.actions,
+  menu: (d, el) => {
+    const open = document.body.classList.toggle('menu-open');
+    el.setAttribute('aria-expanded', open);
+    return false;
+  },
   logout: async () => { await sb.auth.signOut(); await loadMe(); toast('已登出'); go(''); return false; },
 };
 
