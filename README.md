@@ -41,15 +41,13 @@
 
 ## 第一次設定（只做一次）
 
-1. 到 [supabase.com](https://supabase.com) 建立免費專案（Region 選 Tokyo 或 Singapore 較近）。
+1. 到 [supabase.com](https://supabase.com) 建立免費專案（目前的正式專案在 eu-west-1 愛爾蘭）。
 2. Supabase → **SQL Editor** → 貼上 `supabase/schema.sql` 全部內容 → **Run**。
 3. Supabase → **Authentication → URL Configuration**：
    - Site URL：`https://jocelyn891229.github.io/CareBridge_official/`
    - Redirect URLs 加入：`https://jocelyn891229.github.io/CareBridge_official/**` 和 `http://localhost:5173/**`
-4. Supabase → **Project Settings → API**，複製 Project URL 和 anon public key。
-5. GitHub 專案 → **Settings → Secrets and variables → Actions → Variables**，新增：
-   - `VITE_SUPABASE_URL`、`VITE_SUPABASE_ANON_KEY`（必填）
-   - `VITE_CONTACT_EMAIL`（客服信箱，選填）
+4. Supabase → **Project Settings → API Keys**，把 Project URL 和 publishable key 填進 `.env.production`（已設定好）。
+5. （選填）GitHub 專案 → **Settings → Secrets and variables → Actions → Variables** 新增 `VITE_CONTACT_EMAIL`（客服信箱）。
 6. GitHub 專案 → **Settings → Pages** → Source 選 **GitHub Actions**。
 7. 用自己的 Email 在網站註冊後，回 SQL Editor 執行 `schema.sql` 最後那行（把 Email 換成自己的），就成為管理員。
 
@@ -63,7 +61,7 @@
 ```bash
 git clone https://github.com/jocelyn891229/CareBridge_official.git
 cd CareBridge_official
-cp .env.example .env.local   # 填入 Supabase URL 與 anon key
+cp .env.production .env.local   # 連到正式資料庫；也可以自己開一個測試用的 Supabase 專案
 npm install
 npm run dev
 ```

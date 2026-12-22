@@ -27,9 +27,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # 在 GitHub 專案 Settings → Secrets and variables → Actions → Variables 設定
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          # Supabase 連線資訊寫在 .env.production；客服信箱可在 Settings → Variables 設定（選填）
           VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
       - uses: actions/upload-pages-artifact@v3
         with:
